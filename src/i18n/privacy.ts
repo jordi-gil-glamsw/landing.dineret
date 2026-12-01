@@ -5,8 +5,8 @@
  * Encryption is live in production (EXPO_PUBLIC_ENCRYPTION=1), so its sentence is always included.
  * If that ever changes, drop `storageEncryption` below.
  */
-import { setLocale } from '../../../src/i18n/core.ts';
-import { t as appText } from '../../../src/i18n/messages/privacy.ts';
+import { setLocale } from '../shared/app/i18n/core.ts';
+import { t as appText } from '../shared/app/i18n/messages/privacy.ts';
 import type { Locale } from './locales';
 
 type Key = Parameters<typeof appText>[0];

@@ -9,7 +9,7 @@
  * - Contact email, controller name and the policy date come from the app (src/config/legal.ts),
  *   so they're filled in in one place for both.
  */
-import { legal } from '../../src/config/legal.ts';
+import { legal } from './shared/app/config/legal.ts';
 
 export const config = {
   site: 'https://ovia.pages.dev',
