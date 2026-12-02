@@ -90,7 +90,7 @@ function build(locale: Locale): Policy {
       },
       {
         title: s('sharingTitle'),
-        blocks: [{ p: s('sharingIntro') }, { ul: [s('sharing1'), s('sharing2'), s('sharing3')] }, { p: s('sharingNoOne') }],
+        blocks: [{ p: s('sharingIntro') }, { ul: [s('sharing1'), s('sharing2'), s('sharing3'), s('sharing4')] }, { p: s('sharingNoOne') }],
       },
       { title: s('permissionsTitle'), blocks: [{ ul: [s('permissions1')] }] },
       {
