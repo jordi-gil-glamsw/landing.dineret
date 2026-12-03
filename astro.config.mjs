@@ -7,6 +7,9 @@ import { config } from './src/config.ts';
 // https://astro.build/config
 export default defineConfig({
   site: config.site,
+  base: config.base,
+  // Written under dist/pagaret/ so the files keep their public paths (see README, «Desplegament»).
+  outDir: `./dist${config.base}`,
   i18n: {
     locales: ['ca', 'es', 'en'],
     defaultLocale: 'ca',

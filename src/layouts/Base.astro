@@ -5,7 +5,7 @@ import '../styles/global.css';
 
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { config } from '../config';
+import { config, withBase } from '../config';
 import { localeNames, locales, localeTags, routes, type Locale, type PageKey } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
@@ -20,7 +20,7 @@ const { locale, page, title, description } = Astro.props;
 const t = ui[locale];
 const home = routes.home[locale];
 const canonical = page ? new URL(routes[page][locale], config.site).href : undefined;
-const ogImage = new URL('/og.png', config.site).href;
+const ogImage = new URL(withBase('/og.png'), config.site).href;
 const year = new Date().getFullYear();
 ---
 
@@ -33,9 +33,9 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.png')} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     {canonical && <link rel="canonical" href={canonical} />}
     {
       page &&
@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
     {page && <link rel="alternate" hreflang="x-default" href={new URL(routes[page].ca, config.site).href} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ovia" />
+    <meta property="og:site_name" content="Pagaret" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
@@ -55,16 +55,16 @@ const year = new Date().getFullYear();
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {page === 'home' && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {page === 'home' && <link rel="sitemap" href={withBase('/sitemap-index.xml')} />}
   </head>
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
 
     <header class="site-header">
-      <nav class="wrap bar" aria-label="Ovia">
-        <a href={home} class="brand" aria-label="Ovia">
+      <nav class="wrap bar" aria-label="Pagaret">
+        <a href={home} class="brand" aria-label="Pagaret">
           <Logo size={30} />
-          <span>Ovia</span>
+          <span>Pagaret</span>
         </a>
 
         <ul class="links">
@@ -107,9 +107,9 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap foot">
         <div class="foot-brand">
-          <a href={home} class="brand" aria-label="Ovia">
+          <a href={home} class="brand" aria-label="Pagaret">
             <Logo size={28} />
-            <span>Ovia</span>
+            <span>Pagaret</span>
           </a>
           <p>{t.footer.tagline}</p>
         </div>
@@ -130,7 +130,7 @@ const year = new Date().getFullYear();
           }
         </ul>
       </div>
-      <p class="wrap copy">© {year} Ovia. {t.footer.rights}</p>
+      <p class="wrap copy">© {year} Pagaret. {t.footer.rights}</p>
     </footer>
 
     <script>

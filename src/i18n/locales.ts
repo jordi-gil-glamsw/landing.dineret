@@ -2,13 +2,15 @@ export const locales = ['ca', 'es', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'ca';
 
+import { withBase } from '../config';
+
 export type PageKey = 'home' | 'privacy' | 'support';
 
-/** Localised URL of every page. Catalan is the default locale and has no prefix. */
+/** Localised URL of every page, under the site's base. Catalan is the default locale and has no prefix. */
 export const routes: Record<PageKey, Record<Locale, string>> = {
-  home: { ca: '/', es: '/es/', en: '/en/' },
-  privacy: { ca: '/privacitat/', es: '/es/privacidad/', en: '/en/privacy/' },
-  support: { ca: '/suport/', es: '/es/soporte/', en: '/en/support/' },
+  home: { ca: withBase('/'), es: withBase('/es/'), en: withBase('/en/') },
+  privacy: { ca: withBase('/privacitat/'), es: withBase('/es/privacidad/'), en: withBase('/en/privacy/') },
+  support: { ca: withBase('/suport/'), es: withBase('/es/soporte/'), en: withBase('/en/support/') },
 };
 
 export const localeNames: Record<Locale, string> = { ca: 'Català', es: 'Español', en: 'English' };

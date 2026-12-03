@@ -1,5 +1,5 @@
 {
-  "name": "ovia-landing",
+  "name": "pagaret-landing",
   "type": "module",
   "version": "1.0.0",
   "private": true,
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && cp _headers dist/_headers",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
