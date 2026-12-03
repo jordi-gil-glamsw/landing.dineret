@@ -83,5 +83,19 @@ pel proxy de Cloudflare, de manera que no hi serveixen ni Cloudflare Pages ni ru
    }
    ```
 
+   **Amb Docker** (en lloc dels passos 1–3): `docker compose up -d --build` construeix la landing i la serveix amb
+   el seu propi nginx a `http://127.0.0.1:8081/pagaret/` (port canviable amb `LANDING_PORT`; la configuració és a
+   `docker/`, amb les mateixes capçaleres i la pàgina 404). Per publicar una versió nova, `git pull` i la mateixa
+   ordre. L'nginx de glamsw.com només hi ha de reenviar `/pagaret/`, **sense barra final** a `proxy_pass` perquè
+   conservi el prefix:
+
+   ```nginx
+   location /pagaret {
+       proxy_pass http://127.0.0.1:8081;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+   }
+   ```
+
 4. Comprova que `https://glamsw.com/pagaret/` i `https://glamsw.com/pagaret/sitemap-index.xml` responen 200, i
    que el `robots.txt` de glamsw.com inclou `Sitemap: https://glamsw.com/pagaret/sitemap-index.xml`.
