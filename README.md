@@ -1,6 +1,6 @@
 # Pagaret · web de presentació
 
-Landing estàtica de Pagaret feta amb [Astro](https://astro.build), publicada a https://www.glamsw.com/pagaret/,
+Landing estàtica de Pagaret feta amb [Astro](https://astro.build), publicada a https://glamsw.com/pagaret/,
 en català (`/pagaret/`), castellà (`/pagaret/es/`) i anglès (`/pagaret/en/`),
 amb la política de privacitat i la pàgina de suport que demanen l'App Store i Google Play.
 És un repositori independent. Reutilitza tres fitxers de l'app (textos de la política de privacitat i `src/config/legal.ts`),
@@ -18,10 +18,10 @@ npm run sync:app # torna a copiar els textos compartits des de ../pagaret
 
 Omple `src/config.ts`:
 
-- `site` i `base`: el domini (`https://www.glamsw.com`) i el subdirectori (`/pagaret`). Canònics, hreflang i
+- `site` i `base`: el domini (`https://glamsw.com`) i el subdirectori (`/pagaret`). Canònics, hreflang i
   sitemap en depenen. Tots els enllaços interns passen per `withBase` (no escriguis camins `/…` a mà).
-  No hi ha `robots.txt`: ha de ser a l'arrel de www.glamsw.com, que ha d'incloure
-  `Sitemap: https://www.glamsw.com/pagaret/sitemap-index.xml`.
+  No hi ha `robots.txt`: ha de ser a l'arrel de glamsw.com, que ha d'incloure
+  `Sitemap: https://glamsw.com/pagaret/sitemap-index.xml`.
 - El correu de contacte, el responsable i la data de la política es llegeixen de `src/shared/app/config/legal.ts`
   (còpia del `src/config/legal.ts` de l'app). Sense correu, la pàgina de suport diu «aviat hi haurà una adreça» i la política no té secció de contacte.
 - `appStoreUrl` / `playStoreUrl`: mentre siguin `null` es mostren com a «Aviat».
@@ -60,9 +60,9 @@ I fes commit de `src/shared/app/`. Així el build no depèn de l'app i Cloudflar
    - *Build output directory*: `dist`
    - Variable d'entorn `NODE_VERSION` = `24`
 3. Cada push a `main` publica; les branques generen previsualitzacions a `<branca>.<projecte>.pages.dev/pagaret/`.
-4. El build deixa els fitxers a `dist/pagaret/`, és a dir, amb els mateixos camins que a www.glamsw.com. Perquè
-   `https://www.glamsw.com/pagaret/*` serveixi aquest projecte, cal una regla a www.glamsw.com que hi reenviï
+4. El build deixa els fitxers a `dist/pagaret/`, és a dir, amb els mateixos camins que a glamsw.com. Perquè
+   `https://glamsw.com/pagaret/*` serveixi aquest projecte, cal una regla a glamsw.com que hi reenviï
    aquestes peticions **sense treure el prefix** `/pagaret` (per exemple, un Worker a la ruta
-   `www.glamsw.com/pagaret*` que faci `fetch` a `https://<projecte>.pages.dev` amb el mateix camí).
+   `glamsw.com/pagaret*` que faci `fetch` a `https://<projecte>.pages.dev` amb el mateix camí).
 
 Alternativa sense git: `npm run build && npx wrangler pages deploy dist --project-name pagaret-landing`.
