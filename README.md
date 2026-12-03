@@ -37,7 +37,7 @@ Omple `src/config.ts`:
 | `src/i18n/locales.ts` | Idiomes i URL de cada pàgina per idioma |
 | `src/components/PhoneMock.astro` | Mòbil dibuixat amb HTML/CSS que imita la pantalla d'inici |
 | `src/styles/global.css` | Colors «Paper i llima» (els mateixos que `src/theme/tokens.ts`), clar i fosc |
-| `_headers` | Capçaleres de seguretat i memòria cau per a Cloudflare Pages (el build el copia a `dist/`) |
+| `_headers` | Capçaleres de seguretat i memòria cau en format de Cloudflare Pages (el build el copia a `dist/`). Al servidor actual les posa l'nginx (vegeu «Desplegament») |
 | `public/og.png` | Imatge per compartir a xarxes (1200×630) |
 
 ## Textos compartits amb l'app
@@ -49,20 +49,39 @@ npm run sync:app                                  # llegeix ../pagaret (repos ge
 PAGARET_APP_DIR=/ruta/a/pagaret npm run sync:app  # si l'app és en una altra carpeta
 ```
 
-I fes commit de `src/shared/app/`. Així el build no depèn de l'app i Cloudflare Pages només necessita aquest repositori.
+I fes commit de `src/shared/app/`. Així el build no depèn de l'app i només necessita aquest repositori.
 
-## Desplegament a Cloudflare Pages
+## Desplegament
 
-1. Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → aquest repositori.
-2. Configuració de build:
-   - *Framework preset*: Astro
-   - *Build command*: `npm run build`
-   - *Build output directory*: `dist`
-   - Variable d'entorn `NODE_VERSION` = `24`
-3. Cada push a `main` publica; les branques generen previsualitzacions a `<branca>.<projecte>.pages.dev/pagaret/`.
-4. El build deixa els fitxers a `dist/pagaret/`, és a dir, amb els mateixos camins que a glamsw.com. Perquè
-   `https://glamsw.com/pagaret/*` serveixi aquest projecte, cal una regla a glamsw.com que hi reenviï
-   aquestes peticions **sense treure el prefix** `/pagaret` (per exemple, un Worker a la ruta
-   `glamsw.com/pagaret*` que faci `fetch` a `https://<projecte>.pages.dev` amb el mateix camí).
+La landing es publica al servidor de glamsw.com (nginx), igual que `/mywarehouse/`. El domini principal no passa
+pel proxy de Cloudflare, de manera que no hi serveixen ni Cloudflare Pages ni rutes de Worker.
 
-Alternativa sense git: `npm run build && npx wrangler pages deploy dist --project-name pagaret-landing`.
+1. `npm run build` (Node 24). Els fitxers queden a `dist/pagaret/`, amb els mateixos camins que a glamsw.com.
+2. Copia el contingut de `dist/pagaret/` a la carpeta que l'nginx serveix com a `/pagaret/`, substituint-ne tot
+   el contingut (els noms de `_astro/` canvien a cada build). `dist/_headers` no es copia: és per a Cloudflare.
+3. Configuració de l'nginx (dins del `server` de glamsw.com), una sola vegada:
+
+   ```nginx
+   location = /pagaret { return 301 /pagaret/; }
+
+   location /pagaret/ {
+       root /ruta/del/web;                    # la carpeta que conté pagaret/
+       try_files $uri $uri/ =404;
+       error_page 404 /pagaret/404.html;
+
+       # Les mateixes capçaleres que _headers
+       add_header X-Content-Type-Options nosniff always;
+       add_header Referrer-Policy strict-origin-when-cross-origin always;
+       add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()" always;
+       add_header X-Frame-Options DENY always;
+   }
+
+   location /pagaret/_astro/ {
+       root /ruta/del/web;
+       add_header Cache-Control "public, max-age=31536000, immutable" always;
+       add_header X-Content-Type-Options nosniff always;
+   }
+   ```
+
+4. Comprova que `https://glamsw.com/pagaret/` i `https://glamsw.com/pagaret/sitemap-index.xml` responen 200, i
+   que el `robots.txt` de glamsw.com inclou `Sitemap: https://glamsw.com/pagaret/sitemap-index.xml`.
