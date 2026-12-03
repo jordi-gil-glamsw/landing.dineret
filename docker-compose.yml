@@ -1,5 +1,7 @@
 # Landing de Pagaret en un contenidor: `docker compose up -d --build`.
-# Serveix http://127.0.0.1:${LANDING_PORT:-8081}/pagaret/; l'nginx de glamsw.com hi reenvia /pagaret/ (vegeu el README).
+# Serveix http://${LANDING_BIND:-127.0.0.1}:${LANDING_PORT:-8081}/pagaret/; l'nginx de glamsw.com hi reenvia /pagaret/
+# (vegeu el README). Si l'nginx és en una altra màquina, posa LANDING_BIND=0.0.0.0 (o la IP de la xarxa interna)
+# en un fitxer .env al costat d'aquest.
 services:
   landing:
     build: .
@@ -7,7 +9,7 @@ services:
     container_name: pagaret-landing
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${LANDING_PORT:-8081}:80"
+      - "${LANDING_BIND:-127.0.0.1}:${LANDING_PORT:-8081}:80"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/pagaret/"]
       interval: 30s
