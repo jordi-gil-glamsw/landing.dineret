@@ -1,5 +1,5 @@
 # Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/)
-# Lives outside public/ because the site is built into dist/pagaret/: `npm run build` copies it to dist/,
+# Lives outside public/ because the site is built into dist/dineret/: `npm run build` copies it to dist/,
 # the root Cloudflare Pages reads it from.
 /*
   X-Content-Type-Options: nosniff
@@ -8,5 +8,5 @@
   X-Frame-Options: DENY
 
 # Hashed build assets never change.
-/pagaret/_astro/*
+/dineret/_astro/*
   Cache-Control: public, max-age=31536000, immutable

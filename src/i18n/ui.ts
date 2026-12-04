@@ -57,7 +57,7 @@ export type Ui = {
 
 const ca: Ui = {
   meta: {
-    title: 'Pagaret · Els deutes amb amics i família, clars',
+    title: 'Dineret · Els deutes amb amics i família, clars',
     description:
       'Apunta què et deuen i què deus, registra els pagaments i reparteix despeses en grup. Sense anuncis, sense seguiment i sense compte obligatori.',
   },
@@ -72,7 +72,7 @@ const ca: Ui = {
   hero: {
     eyebrow: 'Per a iOS, Android i web',
     title: 'Qui deu què, <em>sense embolics</em>.',
-    lead: 'Pagaret t’ajuda a portar els deutes amb amics i família: què et deuen, què deus i com es van liquidant. Sense fulls de càlcul ni converses incòmodes.',
+    lead: 'Dineret t’ajuda a portar els deutes amb amics i família: què et deuen, què deus i com es van liquidant. Sense fulls de càlcul ni converses incòmodes.',
     ctaWeb: 'Prova-la al web',
     soon: 'Aviat',
     appStore: 'App Store',
@@ -112,13 +112,13 @@ const ca: Ui = {
     steps: [
       { title: 'Apunta', text: 'Qui, quant i per què. En tres tocs.' },
       { title: 'Liquida', text: 'Registra els pagaments, totals o parcials, a mesura que arriben.' },
-      { title: 'Oblida-te’n', text: 'Pagaret porta els comptes i t’avisa quan toca.' },
+      { title: 'Oblida-te’n', text: 'Dineret porta els comptes i t’avisa quan toca.' },
     ],
   },
   privacy: {
     eyebrow: 'Privacitat',
     title: 'Les teves dades són teves',
-    lead: 'Els diners entre amics són una cosa privada. Pagaret està fet perquè continuïn sent-ho.',
+    lead: 'Els diners entre amics són una cosa privada. Dineret està fet perquè continuïn sent-ho.',
     items: [
       { icon: 'phone', title: 'Primer, al teu dispositiu', text: 'Sense compte, les dades no surten mai del mòbil o del navegador.' },
       { icon: 'eye-off', title: 'Sense anuncis ni seguiment', text: 'No hi ha publicitat, ni analítica d’ús, ni venda de dades.' },
@@ -130,17 +130,17 @@ const ca: Ui = {
   faq: {
     title: 'Preguntes freqüents',
     items: [
-      { q: 'Cal crear un compte?', a: 'No. Pots fer servir Pagaret sense compte i tot es desa al dispositiu. El compte només serveix per sincronitzar les dades entre dispositius.' },
-      { q: 'Els meus amics han de tenir l’app?', a: 'No. Pagaret és la teva llibreta personal. Quan vulguis, els pots enviar el resum d’un deute o d’un grup per WhatsApp o per missatge.' },
+      { q: 'Cal crear un compte?', a: 'No. Pots fer servir Dineret sense compte i tot es desa al dispositiu. El compte només serveix per sincronitzar les dades entre dispositius.' },
+      { q: 'Els meus amics han de tenir l’app?', a: 'No. Dineret és la teva llibreta personal. Quan vulguis, els pots enviar el resum d’un deute o d’un grup per WhatsApp o per missatge.' },
       { q: 'Funciona sense connexió?', a: 'Sí. Les dades són al dispositiu i pots apuntar moviments sense connexió. Si tens compte, es sincronitzen quan tornes a tenir connexió.' },
       { q: 'En quins dispositius funciona?', a: 'A l’iPhone, a Android i al navegador de qualsevol ordinador, amb un disseny adaptat a pantalles grans.' },
-      { q: 'Pagaret mou diners?', a: 'No. Pagaret només porta els comptes. Els pagaments els fas com sempre (Bizum, transferència, efectiu…) i després els apuntes.' },
+      { q: 'Dineret mou diners?', a: 'No. Dineret només porta els comptes. Els pagaments els fas com sempre (Bizum, transferència, efectiu…) i després els apuntes.' },
       { q: 'En quins idiomes està l’app?', a: 'En català, castellà i anglès.' },
     ],
   },
   cta: {
     title: 'Comença a posar ordre als comptes',
-    lead: 'Obre Pagaret al navegador i apunta el primer deute en menys d’un minut.',
+    lead: 'Obre Dineret al navegador i apunta el primer deute en menys d’un minut.',
   },
   footer: {
     tagline: 'Els deutes amb amics i família, clars.',
@@ -148,10 +148,10 @@ const ca: Ui = {
   },
   legal: {
     privacyTitle: 'Política de privacitat',
-    privacyDescription: 'Com tracta Pagaret les teves dades: què desa, on, amb qui es comparteix i com les pots esborrar.',
+    privacyDescription: 'Com tracta Dineret les teves dades: què desa, on, amb qui es comparteix i com les pots esborrar.',
     updated: 'Última actualització',
     supportTitle: 'Suport',
-    supportDescription: 'Ajuda amb Pagaret: preguntes freqüents, com esborrar el compte i com contactar-nos.',
+    supportDescription: 'Ajuda amb Dineret: preguntes freqüents, com esborrar el compte i com contactar-nos.',
     supportLead: 'Tens un dubte o alguna cosa no funciona com esperaves? Aquí tens les respostes més habituals i com contactar-nos.',
     contactTitle: 'Contacte',
     contactText: 'Escriu-nos a',
@@ -165,7 +165,7 @@ const ca: Ui = {
 
 const es: Ui = {
   meta: {
-    title: 'Pagaret · Las deudas con amigos y familia, claras',
+    title: 'Dineret · Las deudas con amigos y familia, claras',
     description:
       'Apunta lo que te deben y lo que debes, registra los pagos y reparte gastos en grupo. Sin anuncios, sin rastreo y sin cuenta obligatoria.',
   },
@@ -180,7 +180,7 @@ const es: Ui = {
   hero: {
     eyebrow: 'Para iOS, Android y web',
     title: 'Quién debe qué, <em>sin líos</em>.',
-    lead: 'Pagaret te ayuda a llevar las deudas con amigos y familia: lo que te deben, lo que debes y cómo se van saldando. Sin hojas de cálculo ni conversaciones incómodas.',
+    lead: 'Dineret te ayuda a llevar las deudas con amigos y familia: lo que te deben, lo que debes y cómo se van saldando. Sin hojas de cálculo ni conversaciones incómodas.',
     ctaWeb: 'Pruébala en la web',
     soon: 'Pronto',
     appStore: 'App Store',
@@ -220,13 +220,13 @@ const es: Ui = {
     steps: [
       { title: 'Apunta', text: 'Quién, cuánto y por qué. En tres toques.' },
       { title: 'Salda', text: 'Registra los pagos, totales o parciales, a medida que llegan.' },
-      { title: 'Olvídate', text: 'Pagaret lleva las cuentas y te avisa cuando toca.' },
+      { title: 'Olvídate', text: 'Dineret lleva las cuentas y te avisa cuando toca.' },
     ],
   },
   privacy: {
     eyebrow: 'Privacidad',
     title: 'Tus datos son tuyos',
-    lead: 'El dinero entre amigos es algo privado. Pagaret está hecho para que lo siga siendo.',
+    lead: 'El dinero entre amigos es algo privado. Dineret está hecho para que lo siga siendo.',
     items: [
       { icon: 'phone', title: 'Primero, en tu dispositivo', text: 'Sin cuenta, los datos nunca salen del móvil o del navegador.' },
       { icon: 'eye-off', title: 'Sin anuncios ni rastreo', text: 'No hay publicidad, ni analítica de uso, ni venta de datos.' },
@@ -238,17 +238,17 @@ const es: Ui = {
   faq: {
     title: 'Preguntas frecuentes',
     items: [
-      { q: '¿Hace falta crear una cuenta?', a: 'No. Puedes usar Pagaret sin cuenta y todo se guarda en el dispositivo. La cuenta solo sirve para sincronizar los datos entre dispositivos.' },
-      { q: '¿Mis amigos tienen que tener la app?', a: 'No. Pagaret es tu libreta personal. Cuando quieras, puedes enviarles el resumen de una deuda o de un grupo por WhatsApp o por mensaje.' },
+      { q: '¿Hace falta crear una cuenta?', a: 'No. Puedes usar Dineret sin cuenta y todo se guarda en el dispositivo. La cuenta solo sirve para sincronizar los datos entre dispositivos.' },
+      { q: '¿Mis amigos tienen que tener la app?', a: 'No. Dineret es tu libreta personal. Cuando quieras, puedes enviarles el resumen de una deuda o de un grupo por WhatsApp o por mensaje.' },
       { q: '¿Funciona sin conexión?', a: 'Sí. Los datos están en el dispositivo y puedes apuntar movimientos sin conexión. Si tienes cuenta, se sincronizan cuando vuelves a tener conexión.' },
       { q: '¿En qué dispositivos funciona?', a: 'En iPhone, en Android y en el navegador de cualquier ordenador, con un diseño adaptado a pantallas grandes.' },
-      { q: '¿Pagaret mueve dinero?', a: 'No. Pagaret solo lleva las cuentas. Los pagos los haces como siempre (Bizum, transferencia, efectivo…) y luego los apuntas.' },
+      { q: '¿Dineret mueve dinero?', a: 'No. Dineret solo lleva las cuentas. Los pagos los haces como siempre (Bizum, transferencia, efectivo…) y luego los apuntas.' },
       { q: '¿En qué idiomas está la app?', a: 'En catalán, castellano e inglés.' },
     ],
   },
   cta: {
     title: 'Empieza a poner orden en las cuentas',
-    lead: 'Abre Pagaret en el navegador y apunta la primera deuda en menos de un minuto.',
+    lead: 'Abre Dineret en el navegador y apunta la primera deuda en menos de un minuto.',
   },
   footer: {
     tagline: 'Las deudas con amigos y familia, claras.',
@@ -256,10 +256,10 @@ const es: Ui = {
   },
   legal: {
     privacyTitle: 'Política de privacidad',
-    privacyDescription: 'Cómo trata Pagaret tus datos: qué guarda, dónde, con quién se comparten y cómo puedes borrarlos.',
+    privacyDescription: 'Cómo trata Dineret tus datos: qué guarda, dónde, con quién se comparten y cómo puedes borrarlos.',
     updated: 'Última actualización',
     supportTitle: 'Soporte',
-    supportDescription: 'Ayuda con Pagaret: preguntas frecuentes, cómo borrar la cuenta y cómo contactarnos.',
+    supportDescription: 'Ayuda con Dineret: preguntas frecuentes, cómo borrar la cuenta y cómo contactarnos.',
     supportLead: '¿Tienes una duda o algo no funciona como esperabas? Aquí tienes las respuestas más habituales y cómo contactarnos.',
     contactTitle: 'Contacto',
     contactText: 'Escríbenos a',
@@ -273,7 +273,7 @@ const es: Ui = {
 
 const en: Ui = {
   meta: {
-    title: 'Pagaret · Money between friends and family, sorted',
+    title: 'Dineret · Money between friends and family, sorted',
     description:
       'Track what you’re owed and what you owe, log repayments and split group expenses. No ads, no tracking, no account required.',
   },
@@ -288,7 +288,7 @@ const en: Ui = {
   hero: {
     eyebrow: 'For iOS, Android and the web',
     title: 'Who owes what, <em>sorted</em>.',
-    lead: 'Pagaret keeps track of money between friends and family: what you’re owed, what you owe and how it’s being paid back. No spreadsheets, no awkward conversations.',
+    lead: 'Dineret keeps track of money between friends and family: what you’re owed, what you owe and how it’s being paid back. No spreadsheets, no awkward conversations.',
     ctaWeb: 'Try it on the web',
     soon: 'Coming soon',
     appStore: 'App Store',
@@ -328,13 +328,13 @@ const en: Ui = {
     steps: [
       { title: 'Jot it down', text: 'Who, how much and what for. Three taps.' },
       { title: 'Settle up', text: 'Log repayments, in full or in part, as they come in.' },
-      { title: 'Forget about it', text: 'Pagaret keeps the tally and reminds you when it’s due.' },
+      { title: 'Forget about it', text: 'Dineret keeps the tally and reminds you when it’s due.' },
     ],
   },
   privacy: {
     eyebrow: 'Privacy',
     title: 'Your data is yours',
-    lead: 'Money between friends is private. Pagaret is built to keep it that way.',
+    lead: 'Money between friends is private. Dineret is built to keep it that way.',
     items: [
       { icon: 'phone', title: 'On your device first', text: 'Without an account, your data never leaves your phone or browser.' },
       { icon: 'eye-off', title: 'No ads, no tracking', text: 'No advertising, no usage analytics, no selling data.' },
@@ -346,17 +346,17 @@ const en: Ui = {
   faq: {
     title: 'Frequently asked questions',
     items: [
-      { q: 'Do I need an account?', a: 'No. You can use Pagaret without an account and everything is stored on your device. An account is only for syncing your data across devices.' },
-      { q: 'Do my friends need the app?', a: 'No. Pagaret is your personal ledger. Whenever you like, you can send them a summary of a debt or a group over WhatsApp or text.' },
+      { q: 'Do I need an account?', a: 'No. You can use Dineret without an account and everything is stored on your device. An account is only for syncing your data across devices.' },
+      { q: 'Do my friends need the app?', a: 'No. Dineret is your personal ledger. Whenever you like, you can send them a summary of a debt or a group over WhatsApp or text.' },
       { q: 'Does it work offline?', a: 'Yes. Your data lives on your device and you can log things offline. With an account, it syncs once you’re back online.' },
       { q: 'Which devices does it run on?', a: 'iPhone, Android and any computer’s web browser, with a layout designed for large screens.' },
-      { q: 'Does Pagaret move money?', a: 'No. Pagaret only keeps track. You pay the way you always do (bank transfer, cash, payment apps…) and then log it.' },
+      { q: 'Does Dineret move money?', a: 'No. Dineret only keeps track. You pay the way you always do (bank transfer, cash, payment apps…) and then log it.' },
       { q: 'What languages is the app in?', a: 'Catalan, Spanish and English.' },
     ],
   },
   cta: {
     title: 'Start getting your balances in order',
-    lead: 'Open Pagaret in your browser and log your first debt in under a minute.',
+    lead: 'Open Dineret in your browser and log your first debt in under a minute.',
   },
   footer: {
     tagline: 'Money between friends and family, sorted.',
@@ -364,10 +364,10 @@ const en: Ui = {
   },
   legal: {
     privacyTitle: 'Privacy policy',
-    privacyDescription: 'How Pagaret handles your data: what it stores, where, who it’s shared with and how you can delete it.',
+    privacyDescription: 'How Dineret handles your data: what it stores, where, who it’s shared with and how you can delete it.',
     updated: 'Last updated',
     supportTitle: 'Support',
-    supportDescription: 'Help with Pagaret: frequently asked questions, how to delete your account and how to reach us.',
+    supportDescription: 'Help with Dineret: frequently asked questions, how to delete your account and how to reach us.',
     supportLead: 'Got a question, or something isn’t working as expected? Here are the most common answers and how to reach us.',
     contactTitle: 'Contact',
     contactText: 'Write to us at',

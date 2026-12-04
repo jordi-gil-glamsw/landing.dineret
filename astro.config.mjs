@@ -8,7 +8,7 @@ import { config } from './src/config.ts';
 export default defineConfig({
   site: config.site,
   base: config.base,
-  // Written under dist/pagaret/ so the files keep their public paths (see README, «Desplegament»).
+  // Written under dist/dineret/ so the files keep their public paths (see README, «Desplegament»).
   outDir: `./dist${config.base}`,
   i18n: {
     locales: ['ca', 'es', 'en'],

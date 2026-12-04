@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
     {page && <link rel="alternate" hreflang="x-default" href={new URL(routes[page].ca, config.site).href} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Pagaret" />
+    <meta property="og:site_name" content="Dineret" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={localeTags[locale].replace('-', '_')} />
@@ -61,10 +61,10 @@ const year = new Date().getFullYear();
     <a class="skip" href="#main">{t.nav.skip}</a>
 
     <header class="site-header">
-      <nav class="wrap bar" aria-label="Pagaret">
-        <a href={home} class="brand" aria-label="Pagaret">
+      <nav class="wrap bar" aria-label="Dineret">
+        <a href={home} class="brand" aria-label="Dineret">
           <Logo size={30} />
-          <span>Pagaret</span>
+          <span>Dineret</span>
         </a>
 
         <ul class="links">
@@ -107,9 +107,9 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap foot">
         <div class="foot-brand">
-          <a href={home} class="brand" aria-label="Pagaret">
+          <a href={home} class="brand" aria-label="Dineret">
             <Logo size={28} />
-            <span>Pagaret</span>
+            <span>Dineret</span>
           </a>
           <p>{t.footer.tagline}</p>
         </div>
@@ -130,7 +130,7 @@ const year = new Date().getFullYear();
           }
         </ul>
       </div>
-      <p class="wrap copy">© {year} Pagaret. {t.footer.rights}</p>
+      <p class="wrap copy">© {year} Dineret. {t.footer.rights}</p>
     </footer>
 
     <script>
