@@ -7,6 +7,8 @@
  * - `webAppUrl`: the production web app (Cloudflare Pages).
  * - `appStoreUrl` / `playStoreUrl`: leave null until the apps are published; the page then shows
  *   "coming soon" badges instead of links.
+ * - `poweredByUrl`: where the "Powered by Glam Software" footer badge links to (Glam Apps badge guide,
+ *   v1.7). The guide's URL is still provisional (glam.example/apps): swap it when Glam publishes the real one.
  * - Contact email, controller name and the policy date come from the app (src/config/legal.ts),
  *   so they're filled in in one place for both.
  */
@@ -18,6 +20,8 @@ export const config = {
   webAppUrl: 'https://dineret.glamsw.com',
   appStoreUrl: null as string | null,
   playStoreUrl: null as string | null,
+  poweredByUrl:
+    'https://glam.example/apps?utm_source=dineret&utm_medium=powered-by&utm_campaign=glam-apps',
   contactEmail: legal.contactEmail as string,
   controllerName: legal.controllerName as string,
   privacyUpdatedAt: legal.updatedAt as string,

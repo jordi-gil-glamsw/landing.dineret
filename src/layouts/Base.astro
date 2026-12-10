@@ -130,7 +130,24 @@ const year = new Date().getFullYear();
           }
         </ul>
       </div>
-      <p class="wrap copy">© {year} Dineret. {t.footer.rights}</p>
+      <div class="wrap copy">
+        <p>© {year} Dineret. {t.footer.rights}</p>
+        <a
+          class="powered-by-glam"
+          href={config.poweredByUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={t.footer.poweredByLabel}
+        >
+          <picture>
+            <source
+              srcset={withBase('/img/powered-by-glam-inline-white.svg')}
+              media="(prefers-color-scheme: dark)"
+            />
+            <img src={withBase('/img/powered-by-glam-inline-color.svg')} alt="Powered by Glam Software" height="16" />
+          </picture>
+        </a>
+      </div>
     </footer>
 
     <script>
@@ -340,9 +357,36 @@ const year = new Date().getFullYear();
   }
 
   .copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
     margin-top: 32px;
     font-size: 14px;
     color: var(--text-faint);
+  }
+
+  /* "Powered by Glam Software" badge (Glam Apps badge guide v1.7, landing page section):
+     inline variant, 16 px high, on the copyright line and right-aligned; centred under it below 600 px.
+     Its protection space is 2X (X = 16 px), hence the 32 px gap. */
+  .powered-by-glam {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .powered-by-glam img {
+    display: block;
+    height: 16px;
+    width: auto;
+  }
+
+  @media (max-width: 599px) {
+    .copy {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
   }
 
   @media (max-width: 640px) {

@@ -37,7 +37,7 @@ export type Ui = {
   privacy: { eyebrow: string; title: string; lead: string; items: Feature[]; link: string };
   faq: { title: string; items: Faq[] };
   cta: { title: string; lead: string };
-  footer: { tagline: string; rights: string };
+  footer: { tagline: string; rights: string; poweredByLabel: string };
   legal: {
     privacyTitle: string;
     privacyDescription: string;
@@ -145,6 +145,7 @@ const ca: Ui = {
   footer: {
     tagline: 'Els deutes amb amics i família, clars.',
     rights: 'Tots els drets reservats.',
+    poweredByLabel: "Powered by Glam Software (s'obre en una pestanya nova)",
   },
   legal: {
     privacyTitle: 'Política de privacitat',
@@ -253,6 +254,7 @@ const es: Ui = {
   footer: {
     tagline: 'Las deudas con amigos y familia, claras.',
     rights: 'Todos los derechos reservados.',
+    poweredByLabel: 'Powered by Glam Software (se abre en una pestaña nueva)',
   },
   legal: {
     privacyTitle: 'Política de privacidad',
@@ -361,6 +363,7 @@ const en: Ui = {
   footer: {
     tagline: 'Money between friends and family, sorted.',
     rights: 'All rights reserved.',
+    poweredByLabel: 'Powered by Glam Software (opens in a new tab)',
   },
   legal: {
     privacyTitle: 'Privacy policy',
