@@ -5,8 +5,8 @@
  *   sitemap use them). Every internal link goes through `withBase`, and the build is written to
  *   dist/dineret/ so the files sit at the same paths as on the public site.
  * - `webAppUrl`: the production web app (Cloudflare Pages).
- * - `appStoreUrl` / `playStoreUrl`: leave null until the apps are published; the page then shows
- *   "coming soon" badges instead of links.
+ * - `appStoreUrl` / `playStoreUrl`: store listings of the published apps. Set one to null to show a
+ *   "coming soon" badge instead of a link.
  * - `poweredByUrl`: where the "Powered by Glam Software" footer badge links to (Glam Apps badge guide,
  *   v1.7). The guide's URL is still provisional (glam.example/apps): swap it when Glam publishes the real one.
  * - Contact email, controller name and the policy date come from the app (src/config/legal.ts),
@@ -18,8 +18,8 @@ export const config = {
   site: 'https://glamsw.com',
   base: '/dineret',
   webAppUrl: 'https://dineret.glamsw.com',
-  appStoreUrl: null as string | null,
-  playStoreUrl: null as string | null,
+  appStoreUrl: 'https://apps.apple.com/es/app/dineret/id6843147315' as string | null,
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.glamsw.dineret.app' as string | null,
   poweredByUrl:
     'https://glam.example/apps?utm_source=dineret&utm_medium=powered-by&utm_campaign=glam-apps',
   contactEmail: legal.contactEmail as string,
