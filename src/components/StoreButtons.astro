@@ -1,11 +1,12 @@
 ---
 /**
- * App Store / Google Play buttons. A store with no URL in config.ts renders as a non-interactive
- * "coming soon" pill. Consider swapping these for the official badges (Apple and Google publish
- * them with usage guidelines).
+ * App Store / Google Play badges. They are the official artwork, one file per language
+ * (public/img/stores/): Apple's SVGs as published, Google's PNGs with their transparent margin cropped
+ * so both badges measure the same height. A store with no URL in config.ts renders as a
+ * non-interactive "coming soon" pill.
  */
 import Icon from './Icon.astro';
-import { config } from '../config';
+import { config, withBase } from '../config';
 import type { Locale } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
@@ -13,19 +14,31 @@ interface Props {
   locale: Locale;
 }
 
-const t = ui[Astro.props.locale].hero;
+const { locale } = Astro.props;
+const t = ui[locale].hero;
 const stores = [
-  { label: t.appStore, url: config.appStoreUrl },
-  { label: t.playStore, url: config.playStoreUrl },
+  {
+    label: t.appStore,
+    url: config.appStoreUrl,
+    img: withBase(`/img/stores/app-store-${locale}.svg`),
+    width: 126,
+    height: 40,
+  },
+  {
+    label: t.playStore,
+    url: config.playStoreUrl,
+    img: withBase(`/img/stores/google-play-${locale}.png`),
+    width: 646,
+    height: 192,
+  },
 ];
 ---
 
 {
   stores.map((s) =>
     s.url ? (
-      <a class="btn btn-ghost store" href={s.url}>
-        <Icon name="phone" size={18} />
-        {s.label}
+      <a class="store-badge" href={s.url} aria-label={s.label}>
+        <img src={s.img} width={s.width} height={s.height} alt={s.label} />
       </a>
     ) : (
       <span class="store soon">
@@ -40,14 +53,33 @@ const stores = [
 }
 
 <style>
-  .store {
-    min-height: 54px;
+  .store-badge {
+    display: inline-flex;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+  }
+
+  .store-badge:hover {
+    transform: translateY(-1px);
+  }
+
+  .store-badge img {
+    display: block;
+    height: 50px;
+    width: auto;
+  }
+
+  @media (max-width: 560px) {
+    .store-badge img {
+      height: 44px;
+    }
   }
 
   .soon {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-height: 50px;
     padding: 0 18px;
     border-radius: 999px;
     border: 1px dashed var(--border-strong);

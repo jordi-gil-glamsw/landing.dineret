@@ -144,7 +144,7 @@ const jsonLd = {
 <style>
   .hero {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
     align-items: center;
     gap: 32px;
     padding-top: clamp(32px, 7vw, 88px);
@@ -192,6 +192,17 @@ const jsonLd = {
 
   .ctas.center {
     justify-content: center;
+  }
+
+  .hero .big {
+    min-height: 50px;
+  }
+
+  /* On phones the web button gets a row of its own and both store badges sit side by side below it. */
+  @media (max-width: 560px) {
+    .hero .big {
+      width: 100%;
+    }
   }
 
   .big {
